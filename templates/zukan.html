@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}図鑑 | オノマトペ図鑑{% endblock %}
+{% block page %}page-zukan{% endblock %}
+{% block content %}
+<header class="bar"><a href="{{ url_for('pages.home') }}">←戻る</a></header>
+<h1>オノマトペ図鑑</h1>
+<div class="bar">
+  <span>登録数：<span id="count">0</span>匹</span>
+  <select id="sort" aria-label="並び替え">
+    <option value="new">新しい順</option>
+    <option value="name">名前順</option>
+    <option value="sound">鳴き声順</option>
+  </select>
+</div>
+<div id="cards" class="cards"></div>
+<a class="card add" href="{{ url_for('pages.new') }}" aria-label="新しく作る">＋</a>
+<p id="message" role="alert"></p>
+{% endblock %}
+{% block script %}
+<script type="module" src="{{ url_for('static', filename='zukan.js') }}"></script>
+{% endblock %}

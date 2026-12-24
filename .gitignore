@@ -1,0 +1,7 @@
+# 各自のPCで作られるもの（共有しない）
+my_database.db
+static/uploads/*
+!static/uploads/.gitkeep
+__pycache__/
+.venv/
+.DS_Store

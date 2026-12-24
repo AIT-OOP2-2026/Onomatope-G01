@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ creature.name }} | オノマトペ図鑑{% endblock %}
+{% block page %}page-detail{% endblock %}
+{% block content %}
+<header class="bar"><a href="{{ url_for('pages.zukan') }}">←戻る</a></header>
+<div class="detail">
+<div id="picture" class="picture"><img src="{{ creature.image_url }}" alt="{{ creature.name }}の絵"></div>
+<div>
+<h1>{{ creature.name }}</h1>
+<p>作成日：{{ creature.created_at }}</p>
+{# TODO(C): 声の再生と showSound()、削除（確認を出す） #}
+<button id="play" data-audio="{{ creature.audio_url }}" data-sound="{{ creature.sound_text }}">鳴き声を聴く ▶</button>
+<button id="delete" data-id="{{ creature.id }}">削除する</button>
+</div>
+</div>
+{% endblock %}
