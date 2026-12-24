@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block page %}page-home{% endblock %}
+{% block content %}
+<h1>オノマトペ図鑑</h1>
+<nav class="menu">
+  <a class="pill make" href="{{ url_for('pages.new') }}">作る</a>
+  <a class="pill zukan" href="{{ url_for('pages.zukan') }}">図鑑</a>
+  <a class="pill battle" href="{{ url_for('pages.battle') }}">戦う</a>
+</nav>
+{# 余裕があれば(A): ここを生き物が歩く #}
+<div id="walk-area"></div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}戦う | オノマトペ図鑑{% endblock %}
+{% block page %}page-battle{% endblock %}
+{% block content %}
+{# キャラ選び、相手待ち、バトルは、1つのページの中で切り替える #}
+<section id="lobby-screen">
+  <header class="bar"><a href="{{ url_for('pages.home') }}">←戻る</a></header>
+  <h1>マッチングする</h1>
+  <div class="lobby">
+    <div class="picker">
+      <select id="creature-select" aria-label="自分のキャラ"></select>
+      <img id="creature-preview" alt="" hidden>
+    </div>
+    <div>
+      <button id="create" class="primary" disabled>ルームを作成する</button>
+      <p class="or">または</p>
+      <form id="join-form" class="join">
+        <input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" placeholder="参加コードを入力" aria-label="参加コード">
+        <button id="join" disabled>参加する</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="waiting-screen" hidden>
+  <h1>相手を待っています…</h1>
+  <p>このコードを相手に伝えてね</p>
+  <div id="room-code" class="room-code"></div>
+  <button id="cancel">やめる</button>
+</section>
+
+<section id="fight-screen" hidden>
+  <header class="bar"><button id="give-up">←対戦をやめる</button></header>
+  <div id="arena" class="arena">
+    <div class="status enemy">
+      <div class="status-name" id="enemy-name"></div>
+      <div>HP <span id="enemy-hp"></span></div>
+      <div class="hp"><div class="hp-bar" id="enemy-bar"></div></div>
+    </div>
+    <div class="fighter enemy" id="enemy"><img id="enemy-image" alt=""></div>
+    <div class="fighter player" id="player"><img id="player-image" alt=""></div>
+    <div class="status player">
+      <div class="status-name" id="player-name"></div>
+      <div>HP <span id="player-hp"></span></div>
+      <div class="hp"><div class="hp-bar" id="player-bar"></div></div>
+    </div>
+  </div>
+  <div id="log" class="log"></div>
+  <div id="moves" class="moves">
+    <button class="cry" data-command="cry">なく</button>
+    <button class="shout" data-command="shout">さけぶ</button>
+    <button class="charge" data-command="charge">ためる</button>
+  </div>
+  <button id="back-to-lobby" class="primary" hidden>マッチングにもどる</button>
+</section>
+<p id="message" role="alert"></p>
+{% endblock %}
+{% block script %}
+<script type="module" src="{{ url_for('static', filename='battle.js') }}"></script>
+{% endblock %}

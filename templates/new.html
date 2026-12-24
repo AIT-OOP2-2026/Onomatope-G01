@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}作る | オノマトペ図鑑{% endblock %}
+{% block page %}page-new{% endblock %}
+{% block content %}
+{# ②③④は1つのページの中で切り替える。絵や入力を次のページに渡さなくて済むため #}
+<section data-step="draw">
+  <header class="bar">
+    <a href="{{ url_for('pages.home') }}">←ホームに戻る</a>
+    <button class="primary small" data-go="name">完成</button>
+  </header>
+  <canvas id="canvas" width="400" height="400"></canvas>
+  <div id="tools">{# TODO(A): 色、太さ、消しゴム、1つ戻す #}</div>
+</section>
+
+<section data-step="name" hidden>
+  <header class="bar"><button data-go="draw">←戻る</button></header>
+  <h2>名前と鳴き声を決めよう</h2>
+  <input id="name" maxlength="20" placeholder="名前（20字）" aria-label="名前">
+  <input id="sound-text" maxlength="10" placeholder="鳴き声の文字（10字）　例：ンゴー" aria-label="鳴き声の文字">
+  <button class="primary" data-go="record">録音する</button>
+</section>
+
+<section data-step="record" hidden>
+  <header class="bar"><button data-go="name">←戻る</button></header>
+  <h2>鳴いてね</h2>
+  {# TODO(B): ● 録音 → ■ 停止 → ▶ 試し聞き、録り直す #}
+  <button id="record" class="round" aria-label="録音">●</button>
+  <button id="submit" class="primary" disabled>＋図鑑に登録する</button>
+  <p id="message" role="alert"></p>
+</section>
+{% endblock %}
+{% block script %}
+<script type="module" src="{{ url_for('static', filename='new.js') }}"></script>
+{% endblock %}
